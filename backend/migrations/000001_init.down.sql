@@ -1,0 +1,4 @@
+DROP TABLE IF EXISTS tool_history;
+DROP TABLE IF EXISTS user_preferences;
+DROP TABLE IF EXISTS sessions;
+DROP TABLE IF EXISTS users;

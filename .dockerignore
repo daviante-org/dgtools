@@ -1,0 +1,14 @@
+.git
+.github
+.vscode
+.idea
+.env
+.env.*
+node_modules
+playwright-report
+coverage
+dist
+dist-ssr
+backend/bin
+test-results
+*.log

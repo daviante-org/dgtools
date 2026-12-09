@@ -1,0 +1,40 @@
+services:
+  # Single all-in-one DGTools image (Go API + Vue SPA)
+  # Boots in Open mode by default. Visit /setup with the one-time token printed in
+  # `docker compose logs app` to lock Open mode or configure SSO + MySQL.
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    environment:
+      PORT: 8080
+      STATIC_DIR: /web
+      DATA_DIR: /data
+    volumes:
+      - app_data:/data
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-dgtools}
+      MYSQL_USER: ${MYSQL_USER:-dgtools}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-dgtools_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-dgtools_root}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${MYSQL_ROOT_PASSWORD:-dgtools_root}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  app_data:
+  mysql_data:

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 124" width="260" height="124" role="img" aria-label="DGTools Emblem">
+  <defs>
+    <linearGradient id="et-sidebar-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#58a6ff" />
+      <stop offset="50%" stop-color="#bc8cff" />
+      <stop offset="100%" stop-color="#ff7b72" />
+    </linearGradient>
+    <filter id="et-sidebar-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Daviante Tilted Orbital Ellipses -->
+  <g opacity="0.24" transform="translate(130, 62)">
+    <ellipse cx="0" cy="0" rx="108" ry="26" fill="none" stroke="#bc8cff" stroke-width="1.35" transform="rotate(15)" />
+    <ellipse cx="0" cy="0" rx="108" ry="26" fill="none" stroke="#58a6ff" stroke-width="1.35" transform="rotate(-15)" />
+  </g>
+
+  <!-- Subtle Star Accents -->
+  <circle cx="28" cy="22" r="2" fill="#ff7b72" opacity="0.75" />
+  <circle cx="232" cy="26" r="1.8" fill="#7ee787" opacity="0.75" />
+  <circle cx="226" cy="102" r="2.2" fill="#58a6ff" opacity="0.75" />
+  <circle cx="34" cy="98" r="1.8" fill="#bc8cff" opacity="0.6" />
+
+  <!-- Monoline "E" + Circuit Pin (Sibling to daviante.org "D") -->
+  <g transform="translate(130, 62) scale(1.22)" filter="url(#et-sidebar-glow)">
+    <path
+      d="M 22,-28 L -9,-28 Q -22,-28 -22,-15 L -22,15 Q -22,28 -9,28 L 22,28"
+      fill="none"
+      stroke="url(#et-sidebar-grad)"
+      stroke-width="5.2"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <line x1="-22" y1="0" x2="6" y2="0" stroke="#58a6ff" stroke-width="3.2" stroke-linecap="round" />
+    <circle cx="10.5" cy="0" r="4.8" fill="#58a6ff" />
+  </g>
+</svg>

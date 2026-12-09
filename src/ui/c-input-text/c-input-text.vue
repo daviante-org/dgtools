@@ -1,0 +1,396 @@
+<script lang="ts" setup>
+import { useAppTheme } from '../theme/themes';
+import { useTheme } from './c-input-text.theme';
+import { generateRandomId } from '@/utils/random';
+import { type UseValidationRule, useValidation } from '@/composable/validation';
+
+const props = withDefaults(
+  defineProps<{
+    value?: string
+    id?: string
+    placeholder?: string
+    label?: string
+    readonly?: boolean
+    disabled?: boolean
+    validationRules?: UseValidationRule<string>[]
+    validationWatch?: Ref<unknown>[]
+    validation?: ReturnType<typeof useValidation>
+    labelPosition?: 'top' | 'left'
+    labelWidth?: string
+    labelAlign?: 'left' | 'right'
+    clearable?: boolean
+    testId?: string
+    autocapitalize?: 'none' | 'sentences' | 'words' | 'characters' | 'on' | 'off' | string
+    autocomplete?: 'on' | 'off' | string
+    autocorrect?: 'on' | 'off' | string
+    spellcheck?: 'true' | 'false' | boolean
+    rawText?: boolean
+    type?: 'text' | 'password'
+    multiline?: boolean
+    rows?: number | string
+    autosize?: boolean
+    autofocus?: boolean
+    monospace?: boolean
+    maxlength?: number | string
+    inputmode?: 'none' | 'text' | 'decimal' | 'numeric' | 'tel' | 'search' | 'email' | 'url'
+  }>(),
+  {
+    value: '',
+    id: generateRandomId,
+    placeholder: 'Input text',
+    label: undefined,
+    readonly: false,
+    disabled: false,
+    validationRules: () => [],
+    validationWatch: undefined,
+    validation: undefined,
+    labelPosition: 'top',
+    labelWidth: 'auto',
+    labelAlign: 'left',
+    clearable: false,
+    testId: undefined,
+    autocapitalize: undefined,
+    autocomplete: undefined,
+    autocorrect: undefined,
+    spellcheck: undefined,
+    rawText: false,
+    type: 'text',
+    multiline: false,
+    rows: 3,
+    autosize: false,
+    autofocus: false,
+    monospace: false,
+    maxlength: undefined,
+    inputmode: undefined,
+  },
+);
+const emit = defineEmits(['update:value']);
+const value = useVModel(props, 'value', emit);
+const showPassword = ref(false);
+
+const { id, placeholder, label, validationRules, labelPosition, labelWidth, labelAlign, autosize, readonly, disabled, clearable, type, multiline, rows, rawText, autofocus, monospace, maxlength, inputmode } = toRefs(props);
+
+const validation
+  = props.validation
+  ?? useValidation({
+    rules: validationRules,
+    source: value,
+    watch: props.validationWatch,
+  });
+
+const theme = useTheme();
+const appTheme = useAppTheme();
+
+const textareaRef = ref<HTMLTextAreaElement>();
+const inputRef = ref<HTMLInputElement>();
+const inputWrapperRef = ref<HTMLElement>();
+
+const feedbackId = computed(() => `${id.value}-feedback`);
+const disableCorrections = computed(() => rawText.value || monospace.value);
+
+watch(
+  [value, autosize, multiline, inputWrapperRef, textareaRef],
+  () => nextTick(() => {
+    if (props.multiline && autosize.value) {
+      resizeTextarea();
+    }
+  }),
+  { immediate: true },
+);
+
+function resizeTextarea() {
+  if (!textareaRef.value || !inputWrapperRef.value) {
+    return;
+  }
+
+  inputWrapperRef.value.style.height = 'auto';
+  const neededHeight = textareaRef.value.scrollHeight + 16;
+  const clampedHeight = Math.min(360, neededHeight);
+  inputWrapperRef.value.style.height = `${clampedHeight}px`;
+  textareaRef.value.style.overflowY = neededHeight > 360 ? 'auto' : 'hidden';
+}
+
+const htmlInputType = computed(() => {
+  if (props.type === 'password' && !showPassword.value) {
+    return 'password';
+  }
+
+  return 'text';
+});
+
+function focus() {
+  if (textareaRef.value) {
+    textareaRef.value.focus();
+  }
+
+  if (inputRef.value) {
+    inputRef.value.focus();
+  }
+}
+
+function blur() {
+  if (textareaRef.value) {
+    textareaRef.value.blur?.();
+  }
+
+  if (inputRef.value) {
+    inputRef.value.blur?.();
+  }
+}
+
+onMounted(() => {
+  if (autofocus.value) {
+    focus();
+  }
+});
+
+defineExpose({
+  inputWrapperRef,
+  focus,
+  blur,
+});
+</script>
+
+<template>
+  <div
+    class="c-input-text"
+    :class="{ disabled, readonly, 'error': !validation.isValid, 'label-left': labelPosition === 'left', multiline }"
+  >
+    <label v-if="label" :for="id" class="label"> {{ label }} </label>
+
+    <div class="feedback-wrapper">
+      <div ref="inputWrapperRef" class="input-wrapper">
+        <slot name="prefix" />
+
+        <textarea
+          v-if="multiline"
+          :id="id"
+          ref="textareaRef"
+          v-model="value"
+          class="input"
+          :class="{
+            'leading-5 !font-mono': monospace,
+          }"
+          :placeholder="placeholder"
+          :readonly="readonly"
+          :disabled="disabled"
+          :maxlength="maxlength"
+          :aria-invalid="!validation.isValid || undefined"
+          :aria-describedby="!validation.isValid ? feedbackId : undefined"
+          :data-test-id="testId"
+          :autocapitalize="autocapitalize ?? (disableCorrections ? 'none' : undefined)"
+          :autocomplete="autocomplete ?? (rawText ? 'off' : undefined)"
+          :autocorrect="autocorrect ?? (disableCorrections ? 'off' : undefined)"
+          :spellcheck="spellcheck ?? (disableCorrections ? false : undefined)"
+          :rows="rows"
+        />
+
+        <input
+          v-else
+          :id="id"
+          ref="inputRef"
+          v-model="value"
+          :type="htmlInputType"
+          class="input"
+          :class="{
+            'leading-5 !font-mono': monospace,
+          }"
+          size="1"
+          :placeholder="placeholder"
+          :readonly="readonly"
+          :disabled="disabled"
+          :maxlength="maxlength"
+          :inputmode="inputmode"
+          :aria-invalid="!validation.isValid || undefined"
+          :aria-describedby="!validation.isValid ? feedbackId : undefined"
+          :data-test-id="testId"
+          :autocapitalize="autocapitalize ?? (disableCorrections ? 'none' : undefined)"
+          :autocomplete="autocomplete ?? (rawText ? 'off' : undefined)"
+          :autocorrect="autocorrect ?? (disableCorrections ? 'off' : undefined)"
+          :spellcheck="spellcheck ?? (disableCorrections ? false : undefined)"
+        >
+
+        <c-button
+          v-if="clearable && value"
+          variant="text"
+          circle
+          size="small"
+          aria-label="Clear input"
+          @click="value = ''"
+        >
+          <icon-mdi-close />
+        </c-button>
+
+        <c-button
+          v-if="type === 'password'"
+          variant="text"
+          circle
+          size="small"
+          :aria-label="showPassword ? 'Hide password' : 'Show password'"
+          :aria-pressed="showPassword"
+          @click="showPassword = !showPassword"
+        >
+          <icon-mdi-eye v-if="!showPassword" />
+          <icon-mdi-eye-off v-if="showPassword" />
+        </c-button>
+        <slot name="suffix" />
+      </div>
+      <span v-if="!validation.isValid" :id="feedbackId" role="alert" class="feedback"> {{ validation.message }} </span>
+    </div>
+  </div>
+</template>
+
+<style lang="less" scoped>
+.c-input-text {
+  display: inline-flex;
+  flex-direction: column;
+  width: 100%;
+
+  &.label-left {
+    flex-direction: row;
+    align-items: center;
+
+    & > .label {
+      margin-bottom: 0;
+    }
+
+    &.multiline {
+      align-items: flex-start;
+
+      & > .label {
+        padding-top: 8px;
+      }
+    }
+  }
+
+  &.error {
+    & .feedback {
+      color: v-bind('appTheme.error.color');
+    }
+  }
+
+  & > .label {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--et-text-2);
+    margin-bottom: 6px;
+    flex: 0 0 v-bind('labelWidth');
+    text-align: v-bind('labelAlign');
+    padding-right: 12px;
+  }
+
+  .feedback-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .input-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 36px;
+    background-color: v-bind('theme.backgroundColor');
+    color: transparent;
+    border: 1px solid v-bind('theme.borderColor');
+    border-radius: 8px;
+    padding: 0 6px 0 12px;
+    transition: border-color 0.18s ease-in-out, box-shadow 0.18s ease-in-out, background-color 0.18s ease-in-out;
+
+    .multiline& {
+      resize: none;
+      overflow: hidden;
+      padding: 6px 8px 6px 12px;
+      align-items: stretch;
+
+      & > textarea {
+        height: 100%;
+        max-height: 348px;
+        resize: none;
+        overflow-y: auto;
+        word-break: break-word;
+        white-space: pre-wrap;
+        overflow-wrap: break-word;
+        border: none;
+        outline: none;
+        font-family: inherit;
+        font-size: inherit;
+        line-height: 1.5;
+        color: v-bind('appTheme.text.baseColor');
+
+        &::placeholder {
+          color: v-bind('appTheme.text.mutedColor');
+        }
+      }
+    }
+
+    & > .input {
+      flex: 1 1 0;
+      min-width: 0;
+
+      padding: 6px 0;
+      outline: none;
+      background-color: transparent;
+      background-image: none;
+      -webkit-box-shadow: none;
+      -moz-box-shadow: none;
+      box-shadow: none;
+      border: none;
+      color: v-bind('appTheme.text.baseColor');
+
+      &::placeholder {
+        color: v-bind('appTheme.text.mutedColor');
+      }
+    }
+
+    &:hover {
+      border-color: v-bind('appTheme.primary.color');
+    }
+
+    &:focus-within {
+      border-color: v-bind('appTheme.primary.color');
+      box-shadow: 0 0 0 3px v-bind('appTheme.primary.colorFaded');
+      background-color: v-bind('theme.focus.backgroundColor');
+    }
+  }
+
+  &.readonly .input-wrapper {
+    background-color: var(--et-pill-bg);
+
+    &:hover {
+      border-color: v-bind('theme.borderColor');
+    }
+
+    &:focus-within {
+      border-color: v-bind('theme.borderColor');
+      box-shadow: none;
+      background-color: var(--et-pill-bg);
+    }
+  }
+
+  &.error .input-wrapper {
+    border-color: v-bind('appTheme.error.color');
+
+    &:hover,
+    &:focus-within {
+      border-color: v-bind('appTheme.error.color');
+    }
+
+    &:focus-within {
+      box-shadow: 0 0 0 3px v-bind('appTheme.error.colorFaded');
+      background-color: v-bind('theme.focus.backgroundColor');
+    }
+  }
+
+  &.disabled .input-wrapper {
+    opacity: 0.5;
+
+    &:hover,
+    &:focus-within {
+      border-color: v-bind('theme.borderColor');
+    }
+
+    & > .input {
+      cursor: not-allowed;
+    }
+  }
+}
+</style>

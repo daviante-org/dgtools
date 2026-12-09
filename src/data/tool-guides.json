@@ -1,0 +1,1023 @@
+{
+  "/ascii-text-drawer": {
+    "summary": "Generate FIGlet ASCII art banners from plain text for README files, CLI headers, and code comments.",
+    "steps": [
+      "Enter the text you want to render into the input field.",
+      "Choose a FIGlet font style and adjust width if needed.",
+      "Copy the rendered ASCII banner directly to your clipboard."
+    ],
+    "tips": [
+      "Use monospace fonts when pasting ASCII banners into docs or terminal scripts so alignment stays intact.",
+      "Shorter words render cleaner across narrow terminal widths (80 columns)."
+    ]
+  },
+  "/base64-file-converter": {
+    "summary": "Convert local files into Base64 data URIs or decode a Base64 string back into a downloadable file.",
+    "steps": [
+      "Drop or select a file in the File to Base64 card to encode it into a Base64 string.",
+      "Copy the raw Base64 output or full Data URI for HTML/CSS embedding.",
+      "To reverse the process, paste a Base64 string into Base64 to File, optionally set the filename/extension, and click Download."
+    ],
+    "tips": [
+      "Base64 increases file size by about 33%, so it works best for small icons, certificates, or test fixtures.",
+      "All encoding and decoding runs locally in your browser."
+    ]
+  },
+  "/base64-string-converter": {
+    "summary": "Encode UTF-8 text into standard or URL-safe Base64 and decode Base64 strings back to readable text.",
+    "steps": [
+      "Paste plain text in the Encode panel to see its Base64 representation immediately.",
+      "Toggle URL-safe encoding if the output will be placed in URLs, query parameters, or JWTs.",
+      "Paste any Base64 string into the Decode panel to recover the original UTF-8 text."
+    ],
+    "tips": [
+      "URL-safe Base64 replaces + with - and / with _ and omits trailing = padding.",
+      "Malformed Base64 input shows an inline validation message without crashing."
+    ],
+    "example": {
+      "input": "Hello, world!",
+      "output": "SGVsbG8sIHdvcmxkIQ=="
+    }
+  },
+  "/basic-auth-generator": {
+    "summary": "Build an HTTP Basic Authorization header from a username and password.",
+    "steps": [
+      "Enter the username and password in their respective fields.",
+      "Copy the generated Authorization: Basic <token> header value.",
+      "Paste the header into curl, Postman, or your HTTP client configuration."
+    ],
+    "tips": [
+      "Basic Auth is Base64-encoded, not encrypted — always transmit it exclusively over HTTPS.",
+      "Sensitive tool: credentials entered here are never saved to history."
+    ],
+    "example": {
+      "input": "admin : secret",
+      "output": "Authorization: Basic YWRtaW46c2VjcmV0"
+    }
+  },
+  "/bcrypt": {
+    "summary": "Hash passwords with bcrypt using a configurable cost factor and verify plaintext candidates against existing hashes.",
+    "steps": [
+      "In the Hash section, enter a plaintext string and choose a salt rounds (cost) value (10-12 is typical).",
+      "Copy the generated bcrypt hash starting with $2a$ or $2b$.",
+      "In the Compare section, enter a plaintext string and an existing bcrypt hash to verify whether they match."
+    ],
+    "tips": [
+      "Higher salt rounds exponentially increase hashing time to resist brute-force attacks.",
+      "bcrypt truncates inputs beyond 72 UTF-8 bytes; sensitive inputs are never stored in history."
+    ]
+  },
+  "/benchmark-builder": {
+    "summary": "Calculate mean, median, variance, and side-by-side comparisons across multiple timed benchmark suites.",
+    "steps": [
+      "Create one or more suites and enter measured execution times (in ms or your chosen unit).",
+      "Add additional values or suites to compare implementations side by side.",
+      "Copy the formatted Markdown table or bullet summary for PRs and performance reports."
+    ],
+    "tips": [
+      "Collect multiple samples per suite to reduce noise from GC pauses or OS scheduling.",
+      "All suites should use the same unit before comparing ratios."
+    ]
+  },
+  "/bip39-generator": {
+    "summary": "Generate BIP-39 mnemonic recovery phrases from cryptographic entropy or convert between entropy hex and word lists.",
+    "steps": [
+      "Select the wordlist language and desired entropy length (128 bits = 12 words, 256 bits = 24 words).",
+      "Click Refresh to generate new browser-backed CSPRNG entropy, or paste existing entropy/mnemonic to convert.",
+      "Copy the mnemonic phrase or entropy hex as needed."
+    ],
+    "tips": [
+      "Uses Web Crypto (crypto.getRandomValues) locally in your browser.",
+      "Sensitive tool: generated phrases and entropy are never sent to a server or stored in history."
+    ]
+  },
+  "/camera-recorder": {
+    "summary": "Preview a local webcam stream, capture still screenshots, or record short WebM videos directly in the browser.",
+    "steps": [
+      "Grant browser camera (and optional microphone) permission when prompted.",
+      "Select the desired video/audio input device from the dropdowns.",
+      "Click Take screenshot for a PNG capture, or Start/Stop recording to download a video file."
+    ],
+    "tips": [
+      "Media streams stay strictly on your device and are never uploaded.",
+      "Requires HTTPS or localhost for browser MediaDevices API access."
+    ]
+  },
+  "/case-converter": {
+    "summary": "Convert any string simultaneously into camelCase, snake_case, kebab-case, PascalCase, CONSTANT_CASE, and more.",
+    "steps": [
+      "Type or paste your source string (sentence, identifier, or filename) into the input box.",
+      "Review all converted casing variants generated automatically below.",
+      "Click the copy button next to the casing style you need."
+    ],
+    "tips": [
+      "Handles mixed delimiters including spaces, underscores, hyphens, and camelCase boundaries."
+    ],
+    "example": {
+      "input": "explore tools api",
+      "output": "exploreToolsApi · dgtools_api · dgtools-api · EXPLORE_TOOLS_API"
+    }
+  },
+  "/chmod-calculator": {
+    "summary": "Calculate Unix file permissions in octal (e.g. 755) and symbolic (rwxr-xr-x) formats using interactive checkboxes.",
+    "steps": [
+      "Toggle Read, Write, and Execute checkboxes for Owner, Group, and Public.",
+      "Read the resulting 3-digit octal mode and symbolic permission string.",
+      "Copy the ready-to-run chmod command into your terminal."
+    ],
+    "tips": [
+      "Common defaults: 644 for regular files, 600 for private keys/secrets, and 755 for executables/directories.",
+      "Avoid 777 in production as it grants world-writable permissions."
+    ],
+    "example": {
+      "input": "Owner: rwx · Group: r-x · Public: r-x",
+      "output": "chmod 755 path"
+    }
+  },
+  "/chronometer": {
+    "summary": "Measure elapsed time with millisecond precision using a lightweight browser stopwatch.",
+    "steps": [
+      "Click Start to begin timing.",
+      "Click Stop to pause and inspect the elapsed duration.",
+      "Click Reset to return the timer to 00:00.000."
+    ],
+    "tips": [
+      "Useful for quick manual timing of builds, API requests, or local tasks."
+    ]
+  },
+  "/color-converter": {
+    "summary": "Convert colors between HEX, RGB, HSL, HWB, LCH, CMYK, and CSS named colors with a live color picker.",
+    "steps": [
+      "Pick a color visually or paste a value into any format field (HEX, RGB, HSL, etc.).",
+      "All other color spaces update immediately in sync.",
+      "Copy the converted color value you need for CSS or design tokens."
+    ],
+    "tips": [
+      "Supports alpha transparency via 8-digit HEX (#rrggbbaa), rgba(), and hsla()."
+    ],
+    "example": {
+      "input": "#58a6ff",
+      "output": "rgb(88, 166, 255) · hsl(212, 100%, 67%)"
+    }
+  },
+  "/crontab-generator": {
+    "summary": "Validate and translate 5-field or 6-field cron expressions into plain-English schedules.",
+    "steps": [
+      "Enter a cron expression (such as */15 * * * *) into the input box.",
+      "Toggle verbose description, 24-hour format, or seconds support as needed.",
+      "Check the human-readable schedule summary and field syntax reference below."
+    ],
+    "tips": [
+      "Standard Unix/Kubernetes cron uses 5 fields (minute hour day-of-month month day-of-week).",
+      "Enable seconds mode only for schedulers like Quartz or Spring that expect 6 fields."
+    ],
+    "example": {
+      "input": "0 9 * * 1-5",
+      "output": "At 09:00 AM, Monday through Friday"
+    }
+  },
+  "/date-converter": {
+    "summary": "Convert timestamps across ISO 8601, RFC 2822, Unix seconds/milliseconds, UTC, local time, and MongoDB ObjectIDs.",
+    "steps": [
+      "Enter a date string or numeric timestamp and select its input format.",
+      "Inspect all equivalent date/time representations calculated automatically.",
+      "Copy any formatted timestamp using its inline copy button."
+    ],
+    "tips": [
+      "Unix timestamps in seconds have 10 digits; milliseconds have 13 digits.",
+      "ISO 8601 in UTC (ending in Z) is the safest format for APIs and logs."
+    ],
+    "example": {
+      "input": "1700000000",
+      "output": "2023-11-14T22:13:20.000Z"
+    }
+  },
+  "/device-information": {
+    "summary": "Inspect your current browser viewport, screen resolution, pixel ratio, user agent, and hardware concurrency.",
+    "steps": [
+      "Open the page to view live browser and screen metrics automatically.",
+      "Resize the browser window to verify responsive viewport dimensions in real time.",
+      "Copy any reported field for bug reports or QA diagnostics."
+    ],
+    "tips": [
+      "All values are read locally from browser APIs (window, screen, navigator) and are never transmitted."
+    ]
+  },
+  "/docker-run-to-docker-compose-converter": {
+    "summary": "Translate a docker run CLI command into a structured docker-compose.yml service definition.",
+    "steps": [
+      "Paste your full docker run command (including -p, -e, -v, and --name flags) into the input box.",
+      "Inspect the generated Compose YAML on the right.",
+      "Copy or download the YAML into your docker-compose.yml file."
+    ],
+    "tips": [
+      "Review generated volume paths and replace inline plaintext secrets with environment variables before committing.",
+      "Useful when moving a one-off docker run command into a Compose file."
+    ],
+    "example": {
+      "input": "docker run -p 8080:80 -e NODE_ENV=production nginx:alpine",
+      "output": "services: nginx (ports: 8080:80, environment: NODE_ENV=production)"
+    }
+  },
+  "/email-normalizer": {
+    "summary": "Normalize lists of email addresses by lowercasing domains, trimming whitespace, and removing provider-specific aliases.",
+    "steps": [
+      "Paste one or more email addresses (one per line) into the input area.",
+      "Review the normalized list generated automatically.",
+      "Copy the cleaned output for deduplication or import."
+    ],
+    "tips": [
+      "Useful for deduplicating user lists where plus-addressing (user+tag@domain.com) or mixed casing causes duplicates."
+    ],
+    "example": {
+      "input": "  Jane.Doe+promo@Gmail.COM ",
+      "output": "janedoe@gmail.com"
+    }
+  },
+  "/emoji-picker": {
+    "summary": "Search Unicode emojis by name or keyword and copy the emoji character, Unicode code point, or HTML entity.",
+    "steps": [
+      "Type a keyword into the search bar to filter emojis by name or group.",
+      "Browse matching emoji cards grouped by category.",
+      "Click any emoji or code point to copy it to your clipboard."
+    ],
+    "tips": [
+      "Use the Unicode code point (e.g. U+1F680) or HTML entity when working in CSS content or templates."
+    ]
+  },
+  "/encryption": {
+    "summary": "Encrypt and decrypt text locally using symmetric ciphers (AES, TripleDES, Rabbit, RC4) with a passphrase.",
+    "steps": [
+      "In Encrypt, enter plaintext, a secret passphrase, and select the cipher algorithm (AES recommended).",
+      "Copy the encrypted ciphertext output.",
+      "In Decrypt, paste the ciphertext, enter the same secret passphrase and algorithm to recover the plaintext."
+    ],
+    "tips": [
+      "Prefer AES over legacy ciphers (TripleDES, RC4) for modern security.",
+      "Sensitive tool: plaintext, keys, and ciphertext are never saved to history."
+    ]
+  },
+  "/eta-calculator": {
+    "summary": "Estimate completion time and remaining duration for batch jobs, downloads, or migrations.",
+    "steps": [
+      "Enter the total number of items/units to process and the start time.",
+      "Specify how many units are completed per time span (throughput rate).",
+      "Read the calculated total duration and expected completion timestamp."
+    ],
+    "tips": [
+      "Re-check midway through a long migration using actual observed throughput for a more accurate ETA."
+    ]
+  },
+  "/git-memo": {
+    "summary": "Quick-reference cheatsheet for everyday Git commands covering setup, branching, staging, undoing, and remotes.",
+    "steps": [
+      "Scroll through categorized Git command sections (Configuration, Branching, Merging, Undoing, Remotes).",
+      "Copy any command snippet directly into your terminal and replace placeholder arguments."
+    ],
+    "tips": [
+      "Double-check destructive commands like git reset --hard before running on uncommitted work."
+    ]
+  },
+  "/hash-text": {
+    "summary": "Compute cryptographic digests (MD5, SHA-1, SHA-256, SHA-512, SHA-3, RIPEMD-160) of any text string.",
+    "steps": [
+      "Type or paste the text to hash into the input box.",
+      "Select the digest encoding (Hex, Base64, Base64URL, or Binary).",
+      "Copy the hash for the algorithm you need."
+    ],
+    "tips": [
+      "Use SHA-256 or SHA-512 for integrity checks; avoid MD5 and SHA-1 for security-critical verification.",
+      "Sensitive tool: inputs are never stored in history."
+    ],
+    "example": {
+      "input": "hello",
+      "output": "SHA256: 2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"
+    }
+  },
+  "/hmac-generator": {
+    "summary": "Generate keyed-hash message authentication codes (HMAC) using SHA-256, SHA-512, SHA-3, or other digests.",
+    "steps": [
+      "Enter the message payload and the shared secret key.",
+      "Choose the hashing algorithm (SHA-256 is standard for webhooks) and output encoding (Hex or Base64).",
+      "Copy the computed HMAC signature."
+    ],
+    "tips": [
+      "Use this to check webhook signatures from services like GitHub or Stripe.",
+      "Sensitive tool: secrets and payloads are never saved to history."
+    ]
+  },
+  "/html-entities": {
+    "summary": "Escape special HTML characters (<, >, &, quotes) into safe entities or unescape HTML-encoded text back to plain text.",
+    "steps": [
+      "Paste raw HTML or text into Escape HTML entities to encode reserved characters.",
+      "Paste entity-encoded text (e.g. &lt;div&gt;) into Unescape HTML entities to decode it.",
+      "Copy the converted output."
+    ],
+    "tips": [
+      "Escaping untrusted text prevents unintended HTML injection when embedding strings into markup."
+    ],
+    "example": {
+      "input": "<script>alert(1)</script>",
+      "output": "&lt;script&gt;alert(1)&lt;/script&gt;"
+    }
+  },
+  "/html-wysiwyg-editor": {
+    "summary": "Author formatted rich text in a visual editor and inspect or copy the clean HTML output below.",
+    "steps": [
+      "Type or paste formatted content into the editor canvas and use the toolbar for headings, lists, links, and code.",
+      "Inspect the live generated HTML markup in the output pane below.",
+      "Copy the HTML snippet for emails, CMS blocks, or documentation."
+    ],
+    "tips": [
+      "Output HTML is sanitized before rendering to prevent unsafe scripts."
+    ]
+  },
+  "/http-status-codes": {
+    "summary": "Search and browse standard HTTP response status codes (1xx-5xx) with concise explanations of when each applies.",
+    "steps": [
+      "Type a status code (e.g. 429) or keyword (e.g. redirect, unauthorized) in the search box.",
+      "Review matching status codes grouped by class (1xx Informational through 5xx Server Error)."
+    ],
+    "tips": [
+      "Use 401 for missing/invalid authentication and 403 when authenticated but lacking permission."
+    ]
+  },
+  "/iban-validator-and-parser": {
+    "summary": "Validate International Bank Account Numbers (IBAN) using MOD-97 checksums and inspect country and BBAN structure.",
+    "steps": [
+      "Enter an IBAN (with or without spaces) into the input box, or click a sample IBAN.",
+      "Check the validity status, country code, QR-IBAN flag, and formatted electronic/print variants."
+    ],
+    "tips": [
+      "Validation checks country length rules and ISO 7064 MOD-97 checksums locally — it does not query live bank accounts."
+    ]
+  },
+  "/base-converter": {
+    "summary": "Convert integers between Binary (base 2), Octal (base 8), Decimal (base 10), Hexadecimal (base 16), Base64, and custom bases (2-64).",
+    "steps": [
+      "Enter a number and set its input base (default base 10).",
+      "Read the converted values across all common bases simultaneously.",
+      "Adjust the custom base slider if you need a non-standard radix."
+    ],
+    "tips": [
+      "Works with large integers beyond JavaScript's 53-bit Number limit."
+    ],
+    "example": {
+      "input": "255 (base 10)",
+      "output": "Binary: 11111111 · Octal: 377 · Hex: ff"
+    }
+  },
+  "/ipv4-address-converter": {
+    "summary": "Convert an IPv4 address into 32-bit decimal, binary, hexadecimal, IPv6-mapped, and IPv6 shorthand forms.",
+    "steps": [
+      "Enter a valid dotted-quad IPv4 address (e.g. 192.168.1.1).",
+      "Inspect the decimal integer, hexadecimal, binary, and IPv6 representations.",
+      "Copy any representation with a single click."
+    ],
+    "tips": [
+      "Useful for firewall logs, integer IP columns in databases, and ::ffff: IPv6 mappings."
+    ],
+    "example": {
+      "input": "192.168.1.1",
+      "output": "Decimal: 3232235777 · Hex: c0a80101 · IPv6: ::ffff:c0a8:0101"
+    }
+  },
+  "/ipv4-range-expander": {
+    "summary": "Calculate the minimal CIDR block that encloses a start and end IPv4 address range.",
+    "steps": [
+      "Enter the Start IPv4 address and End IPv4 address.",
+      "Review the resulting enclosing CIDR notation, host count, and expanded range boundaries."
+    ],
+    "tips": [
+      "The enclosing CIDR may cover extra addresses outside the exact start/end range if the bounds are not power-of-two aligned."
+    ],
+    "example": {
+      "input": "192.168.1.10 -> 192.168.1.25",
+      "output": "192.168.1.0/27 (32 addresses)"
+    }
+  },
+  "/ipv4-subnet-calculator": {
+    "summary": "Break down an IPv4 CIDR block into network address, netmask, broadcast address, wildcard mask, and usable host range.",
+    "steps": [
+      "Enter an IPv4 address with CIDR prefix (e.g. 10.0.0.0/24) or dotted subnet mask.",
+      "Inspect network/broadcast addresses, first/last assignable host IPs, and total usable host count.",
+      "Use the Previous/Next block buttons to step through adjacent subnets."
+    ],
+    "tips": [
+      "For /31 point-to-point links (RFC 3021) and /32 host routes, broadcast/network conventions differ from standard subnets."
+    ]
+  },
+  "/ipv6-ula-generator": {
+    "summary": "Generate RFC 4193 Unique Local IPv6 Addresses (ULA) in the fd00::/8 private space from a MAC address.",
+    "steps": [
+      "Enter a MAC address (or use the pre-filled value) as input seed.",
+      "Copy the generated /48 ULA prefix, first routable /64 subnet, and address range."
+    ],
+    "tips": [
+      "ULAs (fd00::/8) are for private internal networks only and are not globally routable on the public internet."
+    ]
+  },
+  "/json-diff": {
+    "summary": "Compare two JSON documents structurally and highlight added, removed, and modified keys or values.",
+    "steps": [
+      "Paste the first JSON document into the left pane and the second into the right pane.",
+      "Toggle 'Only show differences' to focus strictly on changed paths.",
+      "Inspect the structural diff tree below."
+    ],
+    "tips": [
+      "Whitespace and key order differences are ignored so only actual value or key changes show up."
+    ]
+  },
+  "/json-minify": {
+    "summary": "Strip unnecessary whitespace and newlines from JSON to produce compact single-line payloads.",
+    "steps": [
+      "Paste formatted JSON into the input pane.",
+      "Copy the minified single-line JSON from the output pane."
+    ],
+    "tips": [
+      "Useful for embedding JSON into environment variables, curl commands, or compact log payloads."
+    ]
+  },
+  "/json-to-csv": {
+    "summary": "Convert an array of JSON objects into a flat CSV table with automatic header extraction.",
+    "steps": [
+      "Paste a valid JSON array of objects into the input pane.",
+      "Review the generated CSV output with escaped fields and headers.",
+      "Copy the CSV into spreadsheets or data import scripts."
+    ],
+    "tips": [
+      "All top-level keys across objects are merged into the CSV header row."
+    ]
+  },
+  "/json-to-toml": {
+    "summary": "Convert JSON objects into clean TOML configuration syntax.",
+    "steps": [
+      "Paste valid JSON into the input pane.",
+      "Copy the generated TOML tables and key-value pairs from the output pane."
+    ],
+    "tips": [
+      "TOML does not have a native null type; remove or replace null values before converting."
+    ]
+  },
+  "/json-to-xml": {
+    "summary": "Transform JSON data structures into formatted XML markup.",
+    "steps": [
+      "Paste valid JSON into the left input pane.",
+      "Copy the equivalent XML document from the right output pane."
+    ],
+    "tips": [
+      "JSON keys that start with numbers or contain spaces may need renaming to produce valid XML element names."
+    ]
+  },
+  "/json-to-yaml-converter": {
+    "summary": "Convert JSON payloads into human-readable YAML for Kubernetes, GitHub Actions, and config files.",
+    "steps": [
+      "Paste valid JSON into the input pane.",
+      "Review and copy the formatted YAML from the output pane."
+    ],
+    "tips": [
+      "Since JSON is a subset of YAML 1.2, comments are not present in source JSON and can be added afterward."
+    ]
+  },
+  "/json-prettify": {
+    "summary": "Validate, pretty-print, and optionally sort keys in JSON documents with customizable indentation.",
+    "steps": [
+      "Paste raw or minified JSON into the input pane.",
+      "Adjust indent size and toggle key sorting if you want keys in alphabetical order.",
+      "Copy the formatted JSON from the output pane."
+    ],
+    "tips": [
+      "Sorting keys makes comparing two API responses in a diff tool much easier."
+    ]
+  },
+  "/jwt-parser": {
+    "summary": "Decode JSON Web Tokens (JWT) into separate Header and Payload tables with human-readable claim descriptions.",
+    "steps": [
+      "Paste a JWT (three Base64URL segments separated by dots) into the input box.",
+      "Inspect the decoded Header (alg, typ, kid) and Payload claims (sub, iss, aud, exp, iat) in their separate cards.",
+      "Verify expiration and issued-at timestamps shown alongside raw numeric values."
+    ],
+    "tips": [
+      "This tool decodes tokens locally and does not verify cryptographic signatures against a secret or JWKS.",
+      "Sensitive tool: tokens pasted here are never stored in history."
+    ]
+  },
+  "/keycode-info": {
+    "summary": "Inspect browser KeyboardEvent properties (key, code, keyCode, location, modifiers) for any key press.",
+    "steps": [
+      "Click anywhere on the page and press any key or shortcut combination on your keyboard.",
+      "Inspect the captured event.key, event.code, event.location, and modifier flags."
+    ],
+    "tips": [
+      "Prefer event.key (logical character) or event.code (physical key position) over the deprecated event.keyCode."
+    ]
+  },
+  "/list-converter": {
+    "summary": "Clean, deduplicate, sort, wrap, and join newline-separated lists for SQL IN clauses, arrays, or configs.",
+    "steps": [
+      "Paste a newline-separated list into the input area.",
+      "Enable options like Trim, Remove duplicates, Sort, Lowercase, Item prefix/suffix, or custom separator.",
+      "Copy the transformed list from the output pane."
+    ],
+    "tips": [
+      "Combine single-quote prefix/suffix with comma separator to turn a column of IDs into a SQL IN ('a','b','c') list in seconds."
+    ]
+  },
+  "/lorem-ipsum-generator": {
+    "summary": "Generate configurable placeholder Lorem Ipsum paragraphs, sentences, or HTML blocks for layouts and mocks.",
+    "steps": [
+      "Adjust the sliders for paragraph count, sentences per paragraph, and words per sentence.",
+      "Toggle 'Start with Lorem ipsum' or 'As HTML' as needed.",
+      "Copy or regenerate the placeholder text."
+    ],
+    "tips": [
+      "Enable HTML mode when pasting directly into rich-text or markup templates."
+    ]
+  },
+  "/mac-address-generator": {
+    "summary": "Generate random unicast MAC addresses with optional OUI prefix, custom separator, and uppercase/lowercase formatting.",
+    "steps": [
+      "Set the quantity of addresses to generate and optionally enter a 3-byte vendor prefix (e.g. 64:16:7F).",
+      "Choose separator style (:, -, ., or none) and letter casing.",
+      "Copy the generated list or click Refresh for a new batch."
+    ],
+    "tips": [
+      "Useful for configuring virtual machines, test networks, or DHCP reservations."
+    ]
+  },
+  "/mac-address-lookup": {
+    "summary": "Look up the hardware manufacturer (IEEE OUI vendor) associated with a MAC address offline.",
+    "steps": [
+      "Enter a full MAC address or its first 6 hex characters (OUI prefix).",
+      "Read the resolved vendor name and organization details immediately."
+    ],
+    "tips": [
+      "Uses an embedded local OUI database so lookups work offline with zero external requests."
+    ]
+  },
+  "/markdown-to-html": {
+    "summary": "Convert Markdown text into sanitized HTML markup with live preview and PDF/print export.",
+    "steps": [
+      "Write or paste Markdown in the left editor.",
+      "Review the generated HTML code or rendered preview on the right.",
+      "Copy the HTML output or print/export the rendered document."
+    ],
+    "tips": [
+      "Rendered previews are sanitized with DOMPurify so untrusted Markdown cannot execute scripts."
+    ]
+  },
+  "/math-evaluator": {
+    "summary": "Evaluate mathematical expressions supporting arithmetic, trigonometry, logarithms, matrices, and unit conversions.",
+    "steps": [
+      "Type any math expression (e.g. sqrt(144) + 2^8 or 12 cm to inch) into the input box.",
+      "Read the evaluated result immediately below and copy it."
+    ],
+    "tips": [
+      "Supports constants like pi and e, functions like sin(), log(), and unit conversions like '5 km in miles'."
+    ],
+    "example": {
+      "input": "2 * (15 + 25) / sqrt(16)",
+      "output": "20"
+    }
+  },
+  "/og-meta-generator": {
+    "summary": "Build Open Graph, Twitter Card, and standard SEO meta tags for rich link previews.",
+    "steps": [
+      "Fill in page title, description, page URL, image URL, and Twitter/OG card type.",
+      "Inspect the generated <meta> HTML block updating live.",
+      "Copy the tags into your page's <head> section."
+    ],
+    "tips": [
+      "Use absolute HTTPS URLs for og:image and keep titles under ~60 characters for clean social previews."
+    ]
+  },
+  "/mime-types": {
+    "summary": "Look up MIME content types from file extensions or find file extensions matching a MIME type.",
+    "steps": [
+      "Select a MIME type to see its associated file extensions, or select an extension to see its MIME type.",
+      "Browse the full searchable reference table below."
+    ],
+    "tips": [
+      "Helpful when setting HTTP Content-Type headers, S3 object metadata, or upload allowlists."
+    ]
+  },
+  "/numeronym-generator": {
+    "summary": "Turn words into numeronyms (such as internationalization -> i18n or Kubernetes -> k8s).",
+    "steps": [
+      "Enter a word or phrase into the input box.",
+      "Copy the generated numeronym output."
+    ],
+    "tips": [
+      "Words with 3 or fewer characters are returned unchanged."
+    ],
+    "example": {
+      "input": "internationalization",
+      "output": "i18n"
+    }
+  },
+  "/otp-generator": {
+    "summary": "Generate and validate time-based one-time passwords (TOTP / RFC 6238) and scannable authenticator QR codes.",
+    "steps": [
+      "Use the generated Base32 secret or paste an existing Base32 TOTP secret.",
+      "Inspect the live 6-digit OTP code, remaining countdown, and previous/next time-step tokens.",
+      "Scan the QR code or copy the otpauth:// URI to test with an authenticator app."
+    ],
+    "tips": [
+      "TOTP codes depend on accurate system clock time (30-second UTC windows).",
+      "Sensitive tool: secrets and OTP codes are never saved to history."
+    ]
+  },
+  "/password-strength-analyser": {
+    "summary": "Estimate password entropy, crack time across attack scenarios, and character diversity locally.",
+    "steps": [
+      "Type or paste a candidate password into the input field.",
+      "Review the estimated crack duration, entropy score, character length, and charset breakdown."
+    ],
+    "tips": [
+      "Longer random passwords or passphrases are much stronger than short passwords with symbol swaps.",
+      "Sensitive tool: passwords are analyzed strictly in memory and never stored in history."
+    ]
+  },
+  "/pdf-signature-checker": {
+    "summary": "Inspect digital signatures embedded in a PDF file and view signer certificate metadata locally.",
+    "steps": [
+      "Drop or choose a signed PDF file in the upload area.",
+      "Review extracted signature blocks, signer common names, issuer info, and certificate validity dates."
+    ],
+    "tips": [
+      "Files are parsed strictly inside your browser and are never uploaded.",
+      "Sensitive tool: document details are never saved to history."
+    ]
+  },
+  "/percentage-calculator": {
+    "summary": "Solve common percentage calculations: X% of Y, X is what % of Y, and percentage increase or decrease.",
+    "steps": [
+      "Fill in the two numbers in whichever of the three calculator rows matches your question.",
+      "Read and copy the calculated percentage or value immediately."
+    ],
+    "tips": [
+      "Useful for quick deltas, discounts, budgets, and usage ratios."
+    ]
+  },
+  "/phone-parser-and-formatter": {
+    "summary": "Parse and validate international phone numbers into E.164, international, national, and RFC 3966 formats.",
+    "steps": [
+      "Choose a default country code (used if the input omits a + prefix) and enter a phone number.",
+      "Inspect validity, country, number type, and formatted outputs (E.164, international, URI)."
+    ],
+    "tips": [
+      "Always store phone numbers in E.164 format (e.g. +14155552671) in databases and APIs."
+    ]
+  },
+  "/qrcode-generator": {
+    "summary": "Generate customizable PNG or SVG QR codes from URLs, text, or payloads with configurable colors and error correction.",
+    "steps": [
+      "Enter the text or URL to encode.",
+      "Optionally customize foreground/background colors and error correction level (L, M, Q, H).",
+      "Download the QR code image directly."
+    ],
+    "tips": [
+      "Maintain strong contrast between foreground and background (dark on light) for reliable scanning.",
+      "Higher error correction (Q or H) makes printed QR codes easier to scan if damaged, but increases dot density."
+    ]
+  },
+  "/random-port-generator": {
+    "summary": "Pick a random non-privileged TCP/UDP port number (1024-65535) for local services or Docker containers.",
+    "steps": [
+      "Copy the generated port number or click Refresh for another random port."
+    ],
+    "tips": [
+      "Ports below 1024 require elevated privileges; local dev services typically use 1024-65535."
+    ]
+  },
+  "/regex-memo": {
+    "summary": "Compact reference cheatsheet for regular expression character classes, quantifiers, groups, lookarounds, and flags.",
+    "steps": [
+      "Browse categorized regex syntax tables (Character classes, Anchors, Quantifiers, Groups, Flags).",
+      "Combine patterns with the Regex Tester tool to verify behavior against real sample text."
+    ],
+    "tips": [
+      "Remember that greedy quantifiers (*, +) match as much as possible; append ? (*?, +?) to make them lazy."
+    ]
+  },
+  "/regex-tester": {
+    "summary": "Test JavaScript regular expressions against sample text with live match highlighting, capture groups, and railroad diagrams.",
+    "steps": [
+      "Enter your regular expression pattern and select flags (g, i, m, s, u, d).",
+      "Paste sample text to inspect highlighted matches, indices, and numbered/named capture groups.",
+      "Review the visual railroad diagram below to verify complex alternation or grouping."
+    ],
+    "tips": [
+      "Patterns run in a Web Worker with a timeout so slow regexes cannot freeze the browser tab."
+    ]
+  },
+  "/roman-numeral-converter": {
+    "summary": "Convert Arabic integers (1-3999) to Roman numerals and decode Roman numerals back to integers.",
+    "steps": [
+      "Enter an integer in Arabic to Roman or a numeral string in Roman to Arabic.",
+      "Copy the converted output immediately."
+    ],
+    "tips": [
+      "Standard subtractive Roman notation covers values from 1 (I) through 3999 (MMMCMXCIX)."
+    ],
+    "example": {
+      "input": "2026",
+      "output": "MMXXVI"
+    }
+  },
+  "/rsa-key-pair-generator": {
+    "summary": "Generate PEM-encoded RSA public and private key pairs directly in your browser using Web Crypto.",
+    "steps": [
+      "Select the key bit length (2048 or 4096 bits recommended).",
+      "Click Refresh key-pair to generate a new RSA key pair.",
+      "Copy the Public key (SPKI PEM) and Private key (PKCS#8 PEM)."
+    ],
+    "tips": [
+      "Keys are generated locally via Web Crypto and never leave your browser.",
+      "Sensitive tool: generated key pairs are never saved to history."
+    ]
+  },
+  "/safelink-decoder": {
+    "summary": "Extract the original destination URL from Microsoft Outlook / Defender Safe Links wrapper URLs.",
+    "steps": [
+      "Paste the wrapped *.safelinks.protection.outlook.com URL into the input box.",
+      "Copy the decoded target URL shown below."
+    ],
+    "tips": [
+      "Inspect the decoded domain carefully before opening untrusted links.",
+      "Sensitive tool: decoded URLs are never saved to history."
+    ]
+  },
+  "/slugify-string": {
+    "summary": "Convert titles or arbitrary text into clean, lowercase, URL-safe slugs.",
+    "steps": [
+      "Enter a title, heading, or filename into the input field.",
+      "Copy the normalized ASCII URL slug from the output."
+    ],
+    "tips": [
+      "Accented letters are converted to plain ASCII and punctuation is replaced with hyphens."
+    ],
+    "example": {
+      "input": "Hello World! — 2026 Guide",
+      "output": "hello-world-2026-guide"
+    }
+  },
+  "/sql-prettify": {
+    "summary": "Format and indent SQL queries across PostgreSQL, MySQL, SQLite, BigQuery, T-SQL, and standard SQL dialects.",
+    "steps": [
+      "Select the SQL dialect and keyword casing style.",
+      "Paste your unformatted SQL query into the input pane.",
+      "Copy the cleanly indented query from the output pane."
+    ],
+    "tips": [
+      "Picking the right dialect ensures dialect-specific syntax (like backticks in MySQL or $1 params in Postgres) formats accurately."
+    ]
+  },
+  "/string-obfuscator": {
+    "summary": "Mask sensitive strings (API keys, emails, IDs) while preserving a configurable prefix and suffix for logs or screenshots.",
+    "steps": [
+      "Paste the string you want to redact.",
+      "Set how many leading and trailing characters to keep visible, and whether to preserve spaces.",
+      "Copy the masked output."
+    ],
+    "tips": [
+      "Sensitive tool: original strings are never persisted to history."
+    ],
+    "example": {
+      "input": "sk_live_9876543210abcd (keep 4 / 4)",
+      "output": "sk_l**************abcd"
+    }
+  },
+  "/svg-placeholder-generator": {
+    "summary": "Create lightweight inline SVG placeholder images with custom dimensions, colors, and centered label text.",
+    "steps": [
+      "Set width, height, font size, background/text colors, and optional custom label.",
+      "Preview the placeholder image live.",
+      "Copy the raw SVG markup, Base64 data URI, or download the SVG file."
+    ],
+    "tips": [
+      "Inline SVG placeholders avoid external placeholder-image requests in offline or CSP-restricted apps."
+    ]
+  },
+  "/temperature-converter": {
+    "summary": "Convert temperatures across Celsius, Fahrenheit, Kelvin, Rankine, Delisle, Newton, Reaumur, and Romer.",
+    "steps": [
+      "Enter a value in any temperature scale input.",
+      "Read the converted equivalents across all other scales immediately."
+    ],
+    "tips": [
+      "Absolute zero is 0 K (-273.15 °C / -459.67 °F)."
+    ]
+  },
+  "/text-diff": {
+    "summary": "Compare two text blocks side by side with inline line-by-line and character-level diff highlighting.",
+    "steps": [
+      "Paste the original text on the left and the modified text on the right.",
+      "Review highlighted insertions and deletions interactively."
+    ],
+    "tips": [
+      "Use this to compare config files, logs, or code snippets locally."
+    ]
+  },
+  "/text-statistics": {
+    "summary": "Count characters, words, lines, and UTF-8 byte size for any text block.",
+    "steps": [
+      "Paste or type text into the input area.",
+      "Read live character, word, line, and byte size counts below."
+    ],
+    "tips": [
+      "UTF-8 byte size can exceed character count when text contains emojis or non-ASCII characters."
+    ]
+  },
+  "/text-to-binary": {
+    "summary": "Encode ASCII/UTF-8 text into space-separated 8-bit binary bytes and decode binary back into text.",
+    "steps": [
+      "Enter text in Text to Binary to view its 8-bit binary representation.",
+      "Paste space-separated 8-bit binary strings into Binary to Text to decode them."
+    ],
+    "tips": [
+      "Each standard ASCII character maps to one 8-bit byte (e.g. A -> 01000001)."
+    ],
+    "example": {
+      "input": "Hi",
+      "output": "01001000 01101001"
+    }
+  },
+  "/text-to-nato-alphabet": {
+    "summary": "Spell out strings using the NATO phonetic alphabet (Alfa, Bravo, Charlie...) for clear verbal communication.",
+    "steps": [
+      "Type or paste a code, license key, or word into the input box.",
+      "Read or copy the phonetic spelling below."
+    ],
+    "tips": [
+      "Useful when reading confirmation codes, hostnames, or serial numbers over voice calls."
+    ],
+    "example": {
+      "input": "API",
+      "output": "Alfa Papa India"
+    }
+  },
+  "/text-to-unicode": {
+    "summary": "Convert text into HTML numeric Unicode entities (&#x...; / &#...;) and decode Unicode entities back to text.",
+    "steps": [
+      "Paste text into Text to Unicode to see its numeric character entities.",
+      "Paste Unicode entity strings into Unicode to Text to restore readable characters."
+    ],
+    "tips": [
+      "Useful for inspecting invisible characters or embedding symbols in ASCII-only templates."
+    ]
+  },
+  "/token-generator": {
+    "summary": "Generate cryptographically random tokens, secrets, or API keys with configurable character sets and length.",
+    "steps": [
+      "Toggle Uppercase, Lowercase, Numbers, and Symbols to match your requirements.",
+      "Set the desired token length with the slider.",
+      "Copy the generated token or click Refresh for a new one."
+    ],
+    "tips": [
+      "Uses browser Web Crypto randomness.",
+      "Sensitive tool: generated tokens are never saved to history."
+    ]
+  },
+  "/toml-to-json": {
+    "summary": "Parse TOML configuration files (Cargo.toml, pyproject.toml, Hugo configs) into formatted JSON.",
+    "steps": [
+      "Paste valid TOML into the input pane.",
+      "Copy the generated JSON from the output pane."
+    ],
+    "tips": [
+      "Syntax errors highlight immediately so you can spot unquoted keys or invalid tables."
+    ]
+  },
+  "/toml-to-yaml": {
+    "summary": "Convert TOML configuration files into equivalent YAML syntax.",
+    "steps": [
+      "Paste valid TOML into the left pane.",
+      "Copy the converted YAML from the right pane."
+    ],
+    "tips": [
+      "Comments in TOML are not preserved during structural conversion."
+    ]
+  },
+  "/ulid-generator": {
+    "summary": "Generate sortable 128-bit ULIDs with a millisecond timestamp prefix.",
+    "steps": [
+      "Choose how many ULIDs to generate and select raw or JSON output format.",
+      "Copy the generated ULIDs or click Refresh for a fresh timestamped batch."
+    ],
+    "tips": [
+      "ULIDs encode a 48-bit millisecond timestamp prefix, making them naturally B-tree index friendly in SQL databases.",
+      "Sensitive tool: generated IDs are not saved to history."
+    ]
+  },
+  "/url-encoder": {
+    "summary": "Percent-encode text for safe use in URLs and query parameters, or decode percent-encoded URLs back to plain text.",
+    "steps": [
+      "Paste text into Encode to apply encodeURIComponent escaping.",
+      "Paste a percent-encoded string into Decode to inspect the original value."
+    ],
+    "tips": [
+      "Spaces encode to %20; query parameter values containing &, =, or ? must always be encoded."
+    ],
+    "example": {
+      "input": "hello world & more",
+      "output": "hello%20world%20%26%20more"
+    }
+  },
+  "/url-parser": {
+    "summary": "Break down any URL into protocol, host, port, pathname, hash fragment, credentials, and individual query parameters.",
+    "steps": [
+      "Paste a full URL (including scheme like https://) into the input box.",
+      "Inspect each parsed URL component and key-value query parameter table below."
+    ],
+    "tips": [
+      "Useful for inspecting OAuth/OIDC redirect URLs and long query strings."
+    ]
+  },
+  "/user-agent-parser": {
+    "summary": "Parse HTTP User-Agent strings to identify browser, rendering engine, operating system, device type, and CPU architecture.",
+    "steps": [
+      "Paste any User-Agent header (your current browser's User-Agent is pre-filled by default).",
+      "Review the parsed Browser, Engine, OS, Device, and CPU cards below."
+    ],
+    "tips": [
+      "Modern browsers increasingly freeze parts of the User-Agent string for privacy (User-Agent Reduction)."
+    ]
+  },
+  "/uuid-generator": {
+    "summary": "Generate RFC 9562 / RFC 4122 UUIDs (v1, v3, v4, v5, v7, NIL, MAX) in batches.",
+    "steps": [
+      "Select the UUID version (v4 for random, v7 for time-ordered, v3/v5 for name-based hashing).",
+      "Set the quantity and optionally provide a namespace + name for v3/v5.",
+      "Copy the generated UUID list or click Refresh."
+    ],
+    "tips": [
+      "Prefer UUIDv7 for new database primary keys when you want time-ordered index locality, or UUIDv4 for unguessable IDs.",
+      "Sensitive tool: generated UUIDs are not stored in history."
+    ]
+  },
+  "/wifi-qrcode-generator": {
+    "summary": "Generate a scannable Wi-Fi QR code so guests or mobile devices can join a network without typing the password.",
+    "steps": [
+      "Select the network encryption type (WPA/WPA2, WEP, or None) and enter the SSID.",
+      "Enter the Wi-Fi password and toggle Hidden SSID if the network does not broadcast its name.",
+      "Download or display the generated QR code."
+    ],
+    "tips": [
+      "Generated strictly locally in your browser.",
+      "Sensitive tool: Wi-Fi credentials are never saved to history."
+    ]
+  },
+  "/xml-formatter": {
+    "summary": "Pretty-print or collapse XML documents with configurable indentation and attribute formatting.",
+    "steps": [
+      "Paste raw or minified XML into the input pane.",
+      "Adjust indent size and formatting toggles (collapse content, white space at end of self-closing tag).",
+      "Copy the formatted XML from the output pane."
+    ],
+    "tips": [
+      "Invalid XML syntax displays a clear validation message without modifying your input."
+    ]
+  },
+  "/xml-to-json": {
+    "summary": "Convert XML documents into structured JSON objects for APIs and JavaScript processing.",
+    "steps": [
+      "Paste valid XML into the left input pane.",
+      "Copy the resulting JSON structure from the right output pane."
+    ],
+    "tips": [
+      "XML attributes and text nodes are preserved using standard object key conventions."
+    ]
+  },
+  "/yaml-to-json-converter": {
+    "summary": "Convert YAML files into strict JSON for validation, APIs, or programmatic consumption.",
+    "steps": [
+      "Paste valid YAML into the input pane.",
+      "Copy the formatted JSON output from the right pane."
+    ],
+    "tips": [
+      "Watch for YAML indentation errors (use spaces, never tabs)."
+    ]
+  },
+  "/yaml-to-toml": {
+    "summary": "Convert YAML configuration into TOML tables and key-value syntax.",
+    "steps": [
+      "Paste valid YAML into the left pane.",
+      "Copy the generated TOML from the right pane."
+    ],
+    "tips": [
+      "Remove YAML null values before converting, as TOML has no null literal."
+    ]
+  },
+  "/yaml-prettify": {
+    "summary": "Validate, re-indent, and optionally sort keys in YAML documents.",
+    "steps": [
+      "Paste YAML into the input pane.",
+      "Adjust indent size and toggle key sorting if desired.",
+      "Copy the cleanly formatted YAML from the output pane."
+    ],
+    "tips": [
+      "Helpful for normalizing Kubernetes manifests, Helm values, and CI workflows before committing."
+    ]
+  }
+}
